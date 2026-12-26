@@ -39,7 +39,7 @@
     }
     for (const item of items) {
       const row = document.createElement('li');
-      row.className = 'comment';
+      row.className = item.p ? 'comment is-pinned' : 'comment';
       const head = document.createElement('p');
       head.className = 'comment-head';
       const who = document.createElement('strong');
@@ -47,7 +47,14 @@
       const time = document.createElement('time');
       time.textContent = when(item.t);
       if (item.t) time.dateTime = item.t;
-      head.append(who, time);
+      head.append(who);
+      if (item.p) {
+        const pin = document.createElement('span');
+        pin.className = 'pin-label';
+        pin.textContent = 'مثبت';
+        head.append(pin);
+      }
+      head.append(time);
       const body = document.createElement('p');
       body.className = 'comment-body';
       body.textContent = item.c;
